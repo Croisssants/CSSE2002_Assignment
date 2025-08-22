@@ -88,12 +88,15 @@ public class JavaBeanFarm implements Game {
      *     dimension. Useful for processing keyboard presses or mouse movement.
      */
     public void tick(EngineState state) {
+
         // Stage 0: Uncomment this line to progress Brutus.
         this.brutus.tick(state);
 
         // Stage 1: Uncomment these lines to progress the player.
-        // GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
-        // this.playerManager.tick(state, game);
+
+        // REMEMBER NULL IS ACTAUALLY INVENTORY/WORLD, YOU ARE DOING THIS BECAUSE YOU CANT RUN IT AS OF RIGHTING THIS
+        // GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), null);
+        this.playerManager.tick(state, null);
 
         // Stage 2: Uncomment this line to progress the world.
         // this.world.tick(state, game);

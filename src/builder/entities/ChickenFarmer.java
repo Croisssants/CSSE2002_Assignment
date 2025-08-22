@@ -29,13 +29,13 @@ public class ChickenFarmer extends Entity implements PlayerInterface.Player {
 
     public void move(Direction direction, int amount){
         switch (direction){
-            case EAST: {setX(getX() + amount);}
+            case EAST: {setX(getX() + amount); setSprite(art.getSprite("right"));}
             break;
-            case WEST: setX(getX() - amount);
+            case WEST: {setX(getX() - amount); setSprite(art.getSprite("down"));}
             break;
-            case SOUTH: setY(getY() + amount);
+            case SOUTH: {setY(getY() + amount); setSprite(art.getSprite("left"));}
             break;
-            case NORTH: setY(getY() - amount);
+            case NORTH: {setY(getY() - amount); setSprite(art.getSprite("up"));}
         }
 
     }
