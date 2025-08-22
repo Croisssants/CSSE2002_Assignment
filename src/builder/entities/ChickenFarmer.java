@@ -12,11 +12,12 @@ import engine.timing.*;
 import java.util.Random;
 
 public class ChickenFarmer extends Entity implements PlayerInterface.Player {
-    private TickTimer timer = new RepeatingTimer(TimerDuration.SHORT);
+    private final SpriteGroup art = SpriteGallery.chickenFarmer;
     private int x;
     private int y;
     public ChickenFarmer(int x, int y){
         super(x,y);
+        setSprite(art.getSprite("down"));
         this.x = x;
         this.y = y;
     }
@@ -28,18 +29,18 @@ public class ChickenFarmer extends Entity implements PlayerInterface.Player {
 
     public void move(Direction direction, int amount){
         switch (direction){
-            case EAST: setX(getX() + 1);
+            case EAST: {setX(getX() + amount);}
             break;
-            case WEST: setX(getX() - 1);
+            case WEST: setX(getX() - amount);
             break;
-            case SOUTH: setY(getY() - 1);
+            case SOUTH: setY(getY() + amount);
             break;
-            case NORTH: setY(getY() + 1);
+            case NORTH: setY(getY() - amount);
         }
 
     }
 
     public void tick(EngineState engineState){
-        Animation.tick(engineState);
+
     }
 }

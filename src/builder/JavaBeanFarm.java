@@ -1,6 +1,7 @@
 package builder;
 
 import builder.entities.Brutus;
+import builder.entities.PlayerManager;
 import builder.inventory.*;
 import builder.inventory.ui.InventoryOverlay;
 import builder.inventory.ui.ResourceOverlay;
@@ -36,7 +37,7 @@ public class JavaBeanFarm implements Game {
     private final Entity brutus;
 
     // Stage 1: Uncomment this line to manage the player.
-    // private final PlayerManager playerManager;
+    private final PlayerManager playerManager;
 
     // Stage 2: Uncomment this line to manage the world.
     // private final BeanWorld world;
@@ -60,7 +61,7 @@ public class JavaBeanFarm implements Game {
         this.brutus = new Brutus(centerX, centerY);
 
         // Stage 1: Uncomment this line to put the player in the screen center.
-        // this.playerManager = new PlayerManager(centerX, centerY);
+        this.playerManager = new PlayerManager(centerX, centerY);
 
         // Stage 2: Uncomment this line to load the default world from the file.
         // this.world = WorldBuilder.fromFile(dimensions, "resources/uqLogo.map");
@@ -123,7 +124,7 @@ public class JavaBeanFarm implements Game {
         // renderables.addAll(this.world.render());
 
         // Stage 1: Uncomment this line to render the player.
-        // renderables.addAll(this.playerManager.render());
+        renderables.addAll(this.playerManager.render());
 
         // Stage 0: Uncomment this line to render Brutus.
         renderables.add(this.brutus);
